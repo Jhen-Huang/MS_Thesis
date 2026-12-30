@@ -1,0 +1,12 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+
+# Data: download from Kaggle, do not commit (see Stroke/README.md)
+Stroke/*.csv
+data/*.csv
+
+# macOS
+.DS_Store

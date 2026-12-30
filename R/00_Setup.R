@@ -1,14 +1,14 @@
 # =============================================================================
-# 00_setup.R
-# Install / load required packages and define project paths.
-# Run this once before the analysis scripts. All scripts assume the working
-# directory is the repository root (open `sweeping-vs-imputation.Rproj`).
+# 00_Setup.R
+# Install the R packages used by the analysis scripts and check that the
+# dataset is in place. Run this once, with the working directory set to the
+# repository root (open `sweeping-vs-imputation.Rproj` in RStudio).
 # =============================================================================
 
 required_packages <- c(
   "mice",    # Multiple imputation by chained equations
-  "mipred",  # Prediction with multiple imputation (prediction averaging)
-  "pROC",    # ROC curves and AUC
+  "mipred",  # MI prediction with prediction averaging
+  "pROC",    # AUC
   "MASS",    # Multivariate normal data generation (simulation)
   "dplyr",   # Data manipulation
   "tidyr",   # Reshaping
@@ -20,18 +20,13 @@ if (length(missing_packages) > 0) {
   install.packages(missing_packages)
 }
 
-# Project paths
-DATA_FILE   <- file.path("data", "healthcare-dataset-stroke-data.csv")
-FIG_DIR     <- "figures"
-RESULTS_DIR <- "results"
-
-dir.create(FIG_DIR, showWarnings = FALSE, recursive = TRUE)
-dir.create(RESULTS_DIR, showWarnings = FALSE, recursive = TRUE)
+# The analysis scripts read the data from this path
+DATA_FILE <- file.path("Stroke", "healthcare-dataset-stroke-data.csv")
 
 if (!file.exists(DATA_FILE)) {
   stop(
     "Dataset not found at '", DATA_FILE, "'.\n",
     "Download it from https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset ",
-    "and place the CSV in the data/ folder (see data/README.md)."
+    "and place the CSV in the Stroke/ folder (see Stroke/README.md)."
   )
 }
