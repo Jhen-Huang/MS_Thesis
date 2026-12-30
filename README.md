@@ -232,4 +232,4 @@ Tables are printed to the R console. Seeds are fixed with `set.seed()`.
 ## Author
 
 **Yu-Chen Huang** — MSc Statistics and Data Science, Leiden University
-[LinkedIn](https://www.linkedin.com/in/your-profile)
+[LinkedIn](https://www.linkedin.com/in/jhen-huang)
